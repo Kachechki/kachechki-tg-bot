@@ -137,7 +137,7 @@ async def command_start(message: Message, state: FSMContext) -> None:
     if lang not in TEXTS:
         await message.answer(TEXTS["uk"]["choose_language"], reply_markup=_lang_keyboard())
         return
-    await message.answer(TEXTS[lang]["main_menu"], reply_markup=_main_menu(lang), parse_mode="HTML")
+    await message.answer(TEXTS[lang]["main menu"], reply_markup=_main_menu(lang), parse_mode="HTML")
 
 
 @router.message(Command("help"))
@@ -170,7 +170,7 @@ async def set_language(callback: CallbackQuery) -> None:
         return
     user = callback.from_user
     await db.set_user_lang(user.id, user.username, user.full_name, lang)
-    await callback.message.edit_text(TEXTS[lang]["main_menu"], reply_markup=_main_menu(lang), parse_mode="HTML")
+    await callback.message.edit_text(TEXTS[lang]["main menu"], reply_markup=_main_menu(lang), parse_mode="HTML")
     await callback.answer()
 
 
@@ -181,7 +181,7 @@ async def back_to_menu(callback: CallbackQuery, state: FSMContext) -> None:
         return
     await state.clear()
     lang = await _get_lang(callback.from_user.id)
-    await callback.message.edit_text(TEXTS[lang]["main_menu"], reply_markup=_main_menu(lang), parse_mode="HTML")
+    await callback.message.edit_text(TEXTS[lang]["main menu"], reply_markup=_main_menu(lang), parse_mode="HTML")
     await callback.answer()
 
 
