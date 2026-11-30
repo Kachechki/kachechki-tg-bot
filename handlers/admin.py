@@ -117,7 +117,7 @@ async def manager_reply(message: Message, bot: Bot) -> None:
                 copied_to_user_message_id=copied_message_id,
             )
             await _close_and_request_rating(bot, ticket, message.from_user.id)
-            await message.reply("✅ Відповідь надіслано користувачу. Звернення закрито, запит на оцінку надіслано.")
+            await message.reply("✅ Відповідь надіслано користувачу. Звернення закрито, посилання на оцінку надіслано.")
         except TelegramForbiddenError:
             logging.exception("The user %s blocked the bot", ticket["user_id"])
             await message.reply("Не вдалося надіслати повідомлення: користувач заблокував бота або не відкрив діалог.")
