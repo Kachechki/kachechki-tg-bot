@@ -1,7 +1,7 @@
 TEXTS = {
 "uk": {
         "main menu": (
-        "👋 <b>Вітаємо у службі технічної підтримки!</b>\n\n"
+        "👋 <b>Вітаємо у службі технічної підтримки команди №13 Kachechki!</b>\n\n"
         "Тут ви можете звернутися до нашої команди, знайти відповіді на поширені "
         "запитання або перейти на сайт.\n\n"
         "Оберіть потрібний розділ:"
@@ -40,7 +40,7 @@ TEXTS = {
         },
 "en": {
         "main menu": (
-        "👋 <b>Welcome to technical support!</b>\n\n"
+        "👋 <b>Welcome to the technical support service of Kachechki Team No. 13!</b>\n\n"
         "Here you can contact our team, find answers to frequently asked "
         "questions, or visit our website.\n\n"
         "Choose the section you need:"
