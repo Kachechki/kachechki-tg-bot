@@ -3,7 +3,6 @@ import logging
 from collections import defaultdict
 from datetime import datetime
 from html import escape
-
 from aiogram import Bot, F, Router
 from aiogram.dispatcher.event.bases import UNHANDLED
 from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError
@@ -16,7 +15,6 @@ from aiogram.types import (
     InlineKeyboardMarkup,
     Message,
 )
-
 from config import settings
 from database import db_handler as db
 from language_str import TEXTS
@@ -27,7 +25,6 @@ _user_locks: defaultdict[int, asyncio.Lock] = defaultdict(asyncio.Lock)
 
 class SupportStates(StatesGroup):
     waiting_for_message = State()
-
 
 def _lang_keyboard(show_back: bool = False) -> InlineKeyboardMarkup:
     rows = [
@@ -40,7 +37,6 @@ def _lang_keyboard(show_back: bool = False) -> InlineKeyboardMarkup:
         rows.append([InlineKeyboardButton(text="⬅️ Назад / Back", callback_data="menu:back")])
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
-
 def _main_menu(lang: str) -> InlineKeyboardMarkup:
     text = TEXTS[lang]
     return InlineKeyboardMarkup(
@@ -51,7 +47,6 @@ def _main_menu(lang: str) -> InlineKeyboardMarkup:
             [InlineKeyboardButton(text=text["btn_language"], callback_data="language:choose")],
         ]
     )
-
 
 def _back_keyboard(lang: str) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
@@ -66,7 +61,6 @@ def _rating_keyboard(ticket_id: int, lang: str) -> InlineKeyboardMarkup:
         ]
     )
 
-
 def _is_support_open() -> bool:
     current_time = datetime.now(settings.support_timezone)
     return settings.support_start_hour <= current_time.hour < settings.support_end_hour
@@ -75,14 +69,12 @@ def _is_support_open() -> bool:
 async def _get_lang(user_id: int) -> str:
     return await db.get_user_lang(user_id) or "uk"
 
-
 async def _create_or_get_ticket(message: Message, bot: Bot) -> tuple[dict, bool]:
     user = message.from_user
     async with _user_locks[user.id]:
         existing = await db.get_active_ticket(user.id)
         if existing:
             return existing, False
-
         topic_name = f"{user.full_name} ({user.id})"[:128]
         topic = await bot.create_forum_topic(
             chat_id=settings.admin_group_id,
@@ -103,7 +95,6 @@ async def _create_or_get_ticket(message: Message, bot: Bot) -> tuple[dict, bool]
             except Exception:
                 logging.exception("Could not close an orphaned Telegram topic")
             raise
-
         username = f"@{user.username}" if user.username else "не вказано / not set"
         full_name = escape(user.full_name)
         username_html = escape(username)
@@ -125,7 +116,6 @@ async def _create_or_get_ticket(message: Message, bot: Bot) -> tuple[dict, bool]
         )
         return ticket, True
 
-
 @router.message(CommandStart())
 async def command_start(message: Message, state: FSMContext) -> None:
     if message.chat.type != "private" or not message.from_user:
@@ -139,7 +129,6 @@ async def command_start(message: Message, state: FSMContext) -> None:
         return
     await message.answer(TEXTS[lang]["main menu"], reply_markup=_main_menu(lang), parse_mode="HTML")
 
-
 @router.message(Command("help"))
 async def command_help(message: Message, state: FSMContext) -> None:
     if message.chat.type != "private" or not message.from_user:
@@ -147,7 +136,6 @@ async def command_help(message: Message, state: FSMContext) -> None:
     await state.clear()
     lang = await _get_lang(message.from_user.id)
     await message.answer(TEXTS[lang]["faq"], reply_markup=_back_keyboard(lang), parse_mode="HTML")
-
 
 @router.callback_query(F.data == "language:choose")
 async def choose_language(callback: CallbackQuery) -> None:
@@ -157,7 +145,6 @@ async def choose_language(callback: CallbackQuery) -> None:
     lang = await _get_lang(callback.from_user.id)
     await callback.message.edit_text(TEXTS[lang]["choose_language"], reply_markup=_lang_keyboard(show_back=True))
     await callback.answer()
-
 
 @router.callback_query(F.data.startswith("language:"))
 async def set_language(callback: CallbackQuery) -> None:
@@ -173,7 +160,6 @@ async def set_language(callback: CallbackQuery) -> None:
     await callback.message.edit_text(TEXTS[lang]["main menu"], reply_markup=_main_menu(lang), parse_mode="HTML")
     await callback.answer()
 
-
 @router.callback_query(F.data == "menu:back")
 async def back_to_menu(callback: CallbackQuery, state: FSMContext) -> None:
     if not callback.message or callback.message.chat.type != "private":
@@ -184,7 +170,6 @@ async def back_to_menu(callback: CallbackQuery, state: FSMContext) -> None:
     await callback.message.edit_text(TEXTS[lang]["main menu"], reply_markup=_main_menu(lang), parse_mode="HTML")
     await callback.answer()
 
-
 @router.callback_query(F.data == "faq:open")
 async def open_faq(callback: CallbackQuery) -> None:
     if not callback.message or callback.message.chat.type != "private":
@@ -193,7 +178,6 @@ async def open_faq(callback: CallbackQuery) -> None:
     lang = await _get_lang(callback.from_user.id)
     await callback.message.edit_text(TEXTS[lang]["faq"], reply_markup=_back_keyboard(lang), parse_mode="HTML")
     await callback.answer()
-
 
 @router.callback_query(F.data == "website:confirm")
 async def confirm_website(callback: CallbackQuery) -> None:
@@ -215,7 +199,6 @@ async def confirm_website(callback: CallbackQuery) -> None:
     )
     await callback.answer()
 
-
 @router.callback_query(F.data == "support:start")
 async def start_support(callback: CallbackQuery, state: FSMContext) -> None:
     if not callback.message or callback.message.chat.type != "private":
@@ -230,7 +213,6 @@ async def start_support(callback: CallbackQuery, state: FSMContext) -> None:
     await callback.message.edit_text(prompt, reply_markup=_back_keyboard(lang), parse_mode="HTML")
     await state.set_state(SupportStates.waiting_for_message)
     await callback.answer()
-
 
 @router.message(F.text.regexp(r"^[1-5]$"))
 async def submit_rating_as_text(message: Message, state: FSMContext) -> None:
@@ -248,7 +230,6 @@ async def submit_rating_as_text(message: Message, state: FSMContext) -> None:
     lang = await _get_lang(message.from_user.id)
     await message.answer(TEXTS[lang]["rate_thanks"])
 
-
 @router.message(SupportStates.waiting_for_message)
 async def receive_support_message(message: Message, state: FSMContext, bot: Bot) -> None:
     if message.chat.type != "private" or not message.from_user:
@@ -256,7 +237,6 @@ async def receive_support_message(message: Message, state: FSMContext, bot: Bot)
     user = message.from_user
     await db.upsert_user(user.id, user.username, user.full_name)
     lang = await _get_lang(user.id)
-
     active_ticket = await db.get_active_ticket(user.id)
     if not active_ticket:
         pending_ticket = await db.get_unrated_ticket(user.id)
@@ -267,7 +247,6 @@ async def receive_support_message(message: Message, state: FSMContext, bot: Bot)
                 reply_markup=_rating_keyboard(pending_ticket["id"], lang),
             )
             return
-
     try:
         ticket, is_new = await _create_or_get_ticket(message, bot)
         try:
@@ -296,7 +275,6 @@ async def receive_support_message(message: Message, state: FSMContext, bot: Bot)
                 message_id=message.message_id,
                 message_thread_id=ticket["forum_thread_id"],
             )
-
         await db.add_ticket_message(
             ticket_id=ticket["id"],
             direction="user",
@@ -305,7 +283,18 @@ async def receive_support_message(message: Message, state: FSMContext, bot: Bot)
             source_chat_id=message.chat.id,
             source_message_id=message.message_id,
         )
-        await message.answer(TEXTS[lang]["message_received"])
+
+        if is_new:
+            await message.answer(
+                TEXTS[lang]["message_received"].format(ticket_id=ticket["id"]),
+                parse_mode="HTML",
+            )
+        else:
+            await message.answer(
+                TEXTS[lang]["message_added"].format(ticket_id=ticket["id"]),
+                parse_mode="HTML",
+            )
+
         if is_new and not _is_support_open():
             await message.answer(TEXTS[lang]["after_hours"])
     except (TelegramForbiddenError, TelegramBadRequest):
@@ -314,7 +303,6 @@ async def receive_support_message(message: Message, state: FSMContext, bot: Bot)
     except Exception:
         logging.exception("Failed to process support message from user %s", user.id)
         await message.answer(TEXTS[lang]["message_error"])
-
 
 @router.callback_query(F.data.startswith("rating:"))
 async def submit_rating(callback: CallbackQuery, state: FSMContext) -> None:
@@ -328,7 +316,6 @@ async def submit_rating(callback: CallbackQuery, state: FSMContext) -> None:
     except (ValueError, AttributeError):
         await callback.answer("Invalid rating", show_alert=True)
         return
-
     success = await db.save_rating(ticket_id, callback.from_user.id, score)
     lang = await _get_lang(callback.from_user.id)
     if not success:
@@ -337,4 +324,3 @@ async def submit_rating(callback: CallbackQuery, state: FSMContext) -> None:
     await state.clear()
     await callback.message.edit_text(TEXTS[lang]["rate_thanks"])
     await callback.answer()
-
