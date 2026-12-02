@@ -12,7 +12,6 @@ TEXTS = {
             "запитання або перейти на сайт.\n\n"
             "Оберіть потрібний розділ:"
         ),
-
         "choose_language": (
             "👋 Привіт! Оберіть мову для спілкування з ботом."
         ),
@@ -24,7 +23,6 @@ TEXTS = {
         "btn_back": "⬅️ Головне меню",
         "btn_faq": "❓ Часті запитання",
         "btn_my_tickets": "🎫 Мої звернення",
-
         "btn_faq_hours": "🕘 Графік роботи",
         "btn_faq_no_reply": "💬 Немає відповіді",
         "btn_faq_contact": "🛟 Написати в підтримку",
@@ -33,7 +31,6 @@ TEXTS = {
         "btn_cancel": "Скасувати",
         "btn_open": "Відкрити",
         "btn_open_website": "Відкрити сайт",
-
         "support_prompt": (
             "🛟 <b>Технічна підтримка</b>\n\n"
             "Опишіть вашу проблему якомога детальніше, щоб менеджер міг "
@@ -53,7 +50,6 @@ TEXTS = {
             "Будь ласка, дочекайтеся відповіді або надішліть додаткову "
             "інформацію в цей чат."
         ),
-
         "message_received": (
             "✅ Звернення <b>#{ticket_id}</b> створено. "
             "Повідомлення передано команді технічної підтримки."
@@ -65,10 +61,8 @@ TEXTS = {
             "Сталася помилка під час надсилання повідомлення. "
             "Спробуйте ще раз трохи пізніше."
         ),
-
         "manager_prefix": "💬 <b>Відповідь від служби технічної підтримки</b>",
         "manager_reply_hint": "Напишіть відповідь користувачу.",
-
         "rate_prompt": (
             "⭐ <b>Оцініть роботу технічної підтримки</b>\n\n"
             "Оберіть оцінку від 1 до 5:"
@@ -80,7 +74,6 @@ TEXTS = {
             "Будь ласка, оберіть ціле число від 1 до 5."
         ),
         "rating_already": "Ви вже оцінили це звернення.",
-
         "not_authorized": "У вас немає прав для виконання цієї дії.",
         "not_athorized": "У вас немає прав для виконання цієї дії.",
         "ticket_not_found": "Звернення не знайдено.",
@@ -89,7 +82,6 @@ TEXTS = {
             "✅ Звернення закрито адміністратором. "
             "Будь ласка, оцініть роботу технічної підтримки:"
         ),
-
         "faq_intro": (
             "❓ <b>Часті запитання</b>\n\n"
             "Оберіть тему, яка вас цікавить. Якщо не знайдете відповіді, "
@@ -110,7 +102,6 @@ TEXTS = {
             "За потреби можете надіслати додаткову інформацію в цей чат — "
             "вона буде додана до вашого відкритого звернення."
         ),
-
         "faq": (
             "<b>Часті запитання</b>\n\n"
             "Технічна підтримка працює відповідно до встановленого графіка.\n\n"
@@ -118,13 +109,11 @@ TEXTS = {
             "Ваше звернення зберігається в системі. Не створюйте дубль — "
             "за потреби надішліть додаткову інформацію в цей чат."
         ),
-
         "website_info": (
             "🌐 <b>Наш сайт</b>\n\n"
             "Натисніть кнопку нижче, щоб перейти на наш сайт."
         ),
         "website_confirm": "Ви дійсно хочете перейти на наш сайт?",
-
         "tickets_title": "🎫 <b>Мої звернення</b>",
         "tickets_intro": "Останні звернення до технічної підтримки:",
         "tickets_empty": (
@@ -132,7 +121,6 @@ TEXTS = {
         ),
         "ticket_status_open": "🟢 Відкрите",
         "ticket_status_closed": "⚪ Закрите",
-
         "after_hours": (
             "🌙 Зараз технічна підтримка не працює.\n"
             "Графік роботи: {start_hour}–{end_hour} ({timezone}).\n\n"
@@ -140,7 +128,6 @@ TEXTS = {
             "після початку наступного робочого інтервалу."
         ),
     },
-
     "en": {
         "main_menu": (
             "👋 <b>Welcome to the technical support service of Kachechki Team No. 13!</b>\n\n"
@@ -154,7 +141,6 @@ TEXTS = {
             "questions, or visit our website.\n\n"
             "Please choose an option:"
         ),
-
         "choose_language": (
             "👋 Hello! Please choose your preferred language for communicating with the bot."
         ),
@@ -166,7 +152,6 @@ TEXTS = {
         "btn_back": "⬅️ Main menu",
         "btn_faq": "❓ Frequently asked questions",
         "btn_my_tickets": "🎫 My requests",
-
         "btn_faq_hours": "🕘 Working hours",
         "btn_faq_no_reply": "💬 No response yet",
         "btn_faq_contact": "🛟 Contact support",
@@ -175,7 +160,6 @@ TEXTS = {
         "btn_cancel": "Cancel",
         "btn_open": "Open",
         "btn_open_website": "Open website",
-
         "support_prompt": (
             "🛟 <b>Technical support</b>\n\n"
             "Please describe your issue in as much detail as possible "
@@ -194,7 +178,6 @@ TEXTS = {
             "You already have an open request with technical support. "
             "Please wait for a reply or send additional information in this chat."
         ),
-
         "message_received": (
             "✅ Request <b>#{ticket_id}</b> has been created. "
             "Your message has been sent to the technical support team."
@@ -206,10 +189,8 @@ TEXTS = {
             "An error occurred while sending your message. "
             "Please try again a little later."
         ),
-
         "manager_prefix": "💬 <b>Reply from technical support</b>",
         "manager_reply_hint": "Write a reply to the user.",
-
         "rate_prompt": (
             "⭐ <b>Rate the technical support service</b>\n\n"
             "Please choose a score from 1 to 5:"
@@ -219,7 +200,6 @@ TEXTS = {
         ),
         "rate_invalid": "Please choose a whole number from 1 to 5.",
         "rating_already": "You have already rated this request.",
-
         "not_authorized": "You don't have permission to perform this action.",
         "not_athorized": "You don't have permission to perform this action.",
         "ticket_not_found": "Request not found.",
@@ -228,7 +208,6 @@ TEXTS = {
             "✅ Your request has been closed by an administrator. "
             "Please rate the technical support service:"
         ),
-
         "faq_intro": (
             "❓ <b>Frequently asked questions</b>\n\n"
             "Choose a topic. If you can't find the answer, "
@@ -248,7 +227,6 @@ TEXTS = {
             "You can send additional information in this chat, and it will "
             "be added to your open request."
         ),
-
         "faq": (
             "<b>Frequently asked questions</b>\n\n"
             "Technical support operates according to its configured working hours.\n\n"
@@ -256,7 +234,6 @@ TEXTS = {
             "Your request is saved in our system. Please don't create a duplicate — "
             "you can send additional information in this chat."
         ),
-
         "website_info": (
             "🌐 <b>Our website</b>\n\n"
             "Press the button below to visit our website."
@@ -268,7 +245,6 @@ TEXTS = {
         "tickets_empty": "You don't have any technical support requests yet.",
         "ticket_status_open": "🟢 Open",
         "ticket_status_closed": "⚪ Closed",
-
         "after_hours": (
             "🌙 Technical support is currently unavailable.\n"
             "Working hours: {start_hour}–{end_hour} ({timezone}).\n\n"
